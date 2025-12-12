@@ -1,0 +1,44 @@
+services:
+  # Streamlit Web UI for manual image/video analysis
+  plankton-detector:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: plankton-detector
+    ports:
+      - "8501:8501"
+    volumes:
+      # Mount for persistent data (optional)
+      - ./data:/app/data
+    environment:
+      - STREAMLIT_SERVER_HEADLESS=true
+      - STREAMLIT_SERVER_PORT=8501
+      - STREAMLIT_SERVER_ADDRESS=0.0.0.0
+    restart: unless-stopped
+
+  # Automatic Image Analyzer - watches directory for new images
+  auto-analyzer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: auto-analyzer
+    command: python auto_analyzer.py
+    volumes:
+      # For local testing on Windows - use relative paths
+      # For Raspberry Pi - change to: /home/pi/plankton/captures:/app/watch
+      - ./test_watch:/app/watch
+      # Directory for results and database
+      - ./results:/app/results
+    env_file:
+      - .env
+    environment:
+      - WATCH_DIR=/app/watch
+      - RESULTS_DIR=/app/results
+      - MODEL_PATH=/app/best.pt
+      - CONFIDENCE_THRESHOLD=0.25
+      - IOU_THRESHOLD=0.45
+      - SAVE_ANNOTATED=true
+      - PROCESS_DELAY=1.0
+    restart: unless-stopped
+    depends_on:
+      - plankton-detector

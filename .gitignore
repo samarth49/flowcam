@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.pyc
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment variables (contains sensitive paths)
+.env
+
+# Results and data
+results/
+data/
+test_watch/
+test_results/
+
+# Logs
+*.log
+auto_analyzer.log
+
+# Temporary files
+*.tmp
+uploaded_video.mp4
+
+# Model files (too large for git - download separately or use Git LFS)
+# Uncomment if you want to exclude the model
+# best.pt
+
+# Docker
+.dockerignore
+
+# OS
+Thumbs.db
+.DS_Store
